@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 4399小游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <h1>4399小游戏</h1>
+                    </a>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索游戏名称..." id="searchInput">
+                        <button id="searchBtn">搜索</button>
+                    </div>
+                    <div class="user-area" id="userArea">
+                        <div class="login-buttons" id="loginButtons">
+                            <a href="login.html" class="btn-login">登录</a>
+                            <a href="register.html" class="btn-register">注册</a>
+                        </div>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span class="welcome-text">欢迎，<span id="userNameDisplay"></span></span>
+                            <a href="profile.html" class="btn-profile">个人中心</a>
+                            <button class="btn-logout" id="logoutBtn">退出登录</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">休闲游戏</a></li>
+                    <li><a href="#">动作游戏</a></li>
+                    <li><a href="#">益智游戏</a></li>
+                    <li><a href="#">双人游戏</a></li>
+                    <li><a href="#">排行榜</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="form-page">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>注册账号</h2>
+                    <p>加入我们，开启您的游戏之旅</p>
+                </div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerAccount">账号 <span style="color: #ff4d00;">*</span></label>
+                        <input type="text" id="registerAccount" name="account" placeholder="4-20位字母、数字或下划线">
+                        <div class="error-text" id="registerAccountError">请输入4-20位字母、数字或下划线</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerNickname">昵称 <span style="color: #ff4d00;">*</span></label>
+                        <input type="text" id="registerNickname" name="nickname" placeholder="2-10个字符，支持中文">
+                        <div class="error-text" id="registerNicknameError">请输入2-10个字符</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">密码 <span style="color: #ff4d00;">*</span></label>
+                        <input type="password" id="registerPassword" name="password" placeholder="6-20位字母、数字或特殊字符">
+                        <div class="error-text" id="registerPasswordError">请输入6-20位密码</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">确认密码 <span style="color: #ff4d00;">*</span></label>
+                        <input type="password" id="registerConfirmPassword" name="confirmPassword" placeholder="请再次输入密码">
+                        <div class="error-text" id="registerConfirmPasswordError">两次输入的密码不一致</div>
+                    </div>
+                    <button type="submit" class="form-btn">立即注册</button>
+                </form>
+                <div class="form-footer">
+                    已有账号？<a href="login.html">立即登录</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">关于我们</a> |
+                <a href="#">联系客服</a> |
+                <a href="#">家长监护</a> |
+                <a href="#">用户协议</a> |
+                <a href="#">隐私政策</a>
+            </div>
+            <p class="copyright">© 2024 4399小游戏 版权所有 | 休闲娱乐，快乐无限</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

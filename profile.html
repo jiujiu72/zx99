@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 4399小游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <h1>4399小游戏</h1>
+                    </a>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索游戏名称..." id="searchInput">
+                        <button id="searchBtn">搜索</button>
+                    </div>
+                    <div class="user-area" id="userArea">
+                        <div class="login-buttons" id="loginButtons">
+                            <a href="login.html" class="btn-login">登录</a>
+                            <a href="register.html" class="btn-register">注册</a>
+                        </div>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span class="welcome-text">欢迎，<span id="userNameDisplay"></span></span>
+                            <a href="profile.html" class="btn-profile">个人中心</a>
+                            <button class="btn-logout" id="logoutBtn">退出登录</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">休闲游戏</a></li>
+                    <li><a href="#">动作游戏</a></li>
+                    <li><a href="#">益智游戏</a></li>
+                    <li><a href="#">双人游戏</a></li>
+                    <li><a href="#">排行榜</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="profile-section">
+                <div class="profile-header">
+                    <h2>个人中心</h2>
+                    <p>管理您的账户信息</p>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-info-card">
+                        <div class="profile-avatar" id="profileAvatar">?</div>
+                        <div class="profile-details">
+                            <h3 id="profileNickname">游客</h3>
+                            <p><span class="label">账号：</span><span id="profileAccount">未登录</span></p>
+                            <p><span class="label">注册时间：</span><span id="profileRegTime">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="profile-form-section">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="nickname">修改昵称</button>
+                            <button class="tab-btn" data-tab="password">修改密码</button>
+                        </div>
+
+                        <div class="tab-content active" id="nicknameTab">
+                            <div class="success-message" id="nicknameSuccess">昵称修改成功！</div>
+                            <form id="nicknameForm">
+                                <div class="form-group">
+                                    <label for="newNickname">新昵称</label>
+                                    <input type="text" id="newNickname" name="nickname" placeholder="2-10个字符，支持中文">
+                                    <div class="error-text" id="nicknameError">请输入2-10个字符</div>
+                                </div>
+                                <button type="submit" class="form-btn" style="width: auto; padding: 0 40px;">保存修改</button>
+                            </form>
+                        </div>
+
+                        <div class="tab-content" id="passwordTab">
+                            <div class="success-message" id="passwordSuccess">密码修改成功！</div>
+                            <form id="passwordForm">
+                                <div class="form-group">
+                                    <label for="oldPassword">原密码 <span style="color: #ff4d00;">*</span></label>
+                                    <input type="password" id="oldPassword" name="oldPassword" placeholder="请输入原密码">
+                                    <div class="error-text" id="oldPasswordError">原密码不能为空</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">新密码 <span style="color: #ff4d00;">*</span></label>
+                                    <input type="password" id="newPassword" name="newPassword" placeholder="6-20位字母、数字或特殊字符">
+                                    <div class="error-text" id="newPasswordError">请输入6-20位密码</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmNewPassword">确认新密码 <span style="color: #ff4d00;">*</span></label>
+                                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="请再次输入新密码">
+                                    <div class="error-text" id="confirmNewPasswordError">两次输入的密码不一致</div>
+                                </div>
+                                <button type="submit" class="form-btn" style="width: auto; padding: 0 40px;">修改密码</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">关于我们</a> |
+                <a href="#">联系客服</a> |
+                <a href="#">家长监护</a> |
+                <a href="#">用户协议</a> |
+                <a href="#">隐私政策</a>
+            </div>
+            <p class="copyright">© 2024 4399小游戏 版权所有 | 休闲娱乐，快乐无限</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
