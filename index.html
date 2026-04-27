@@ -29,12 +29,12 @@
                     </div>
                     <div class="user-area" id="userArea">
                         <div class="login-buttons" id="loginButtons">
-                            <a href="login.html" class="btn-login">登录</a>
-                            <a href="register.html" class="btn-register">注册</a>
+                            <button class="btn-login" id="openLoginModal">登录</button>
+                            <button class="btn-register" id="openRegisterModal">注册</button>
                         </div>
                         <div class="user-info" id="userInfo" style="display: none;">
                             <span class="welcome-text">欢迎，<span id="userNameDisplay"></span></span>
-                            <a href="profile.html" class="btn-profile">个人中心</a>
+                            <button class="btn-profile" id="openProfileModal">个人中心</button>
                             <button class="btn-logout" id="logoutBtn">退出登录</button>
                         </div>
                     </div>
@@ -149,6 +149,132 @@
         <div class="ad-content">
             <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=4399%E4%BE%A7%E8%BE%B9%E5%B9%BF%E5%91%8A%E6%A0%8F2%20%E6%96%B0%E6%B8%B8%E6%8E%A8%E5%B9%BF&image_size=portrait_4_3" alt="游戏广告">
             <p>新游首发来袭</p>
+        </div>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeLoginModal">×</button>
+            <div class="form-header">
+                <h2>登录账号</h2>
+                <p>欢迎回来，开始您的游戏之旅</p>
+            </div>
+            <form id="loginFormModal">
+                <div class="form-group">
+                    <label for="loginAccountModal">账号</label>
+                    <input type="text" id="loginAccountModal" name="account" placeholder="请输入账号">
+                    <div class="error-text" id="loginAccountErrorModal">账号不能为空</div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPasswordModal">密码</label>
+                    <input type="password" id="loginPasswordModal" name="password" placeholder="请输入密码">
+                    <div class="error-text" id="loginPasswordErrorModal">密码不能为空</div>
+                </div>
+                <button type="submit" class="form-btn">立即登录</button>
+            </form>
+            <div class="form-footer">
+                还没有账号？<a href="#" id="switchToRegister">立即注册</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeRegisterModal">×</button>
+            <div class="form-header">
+                <h2>注册账号</h2>
+                <p>加入我们，开启您的游戏之旅</p>
+            </div>
+            <form id="registerFormModal">
+                <div class="form-group">
+                    <label for="registerAccountModal">账号 <span style="color: #ff4d00;">*</span></label>
+                    <input type="text" id="registerAccountModal" name="account" placeholder="4-20位字母、数字或下划线">
+                    <div class="error-text" id="registerAccountErrorModal">请输入4-20位字母、数字或下划线</div>
+                </div>
+                <div class="form-group">
+                    <label for="registerNicknameModal">昵称 <span style="color: #ff4d00;">*</span></label>
+                    <input type="text" id="registerNicknameModal" name="nickname" placeholder="2-10个字符，支持中文">
+                    <div class="error-text" id="registerNicknameErrorModal">请输入2-10个字符</div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPasswordModal">密码 <span style="color: #ff4d00;">*</span></label>
+                    <input type="password" id="registerPasswordModal" name="password" placeholder="6-20位字母、数字或特殊字符">
+                    <div class="error-text" id="registerPasswordErrorModal">请输入6-20位密码</div>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPasswordModal">确认密码 <span style="color: #ff4d00;">*</span></label>
+                    <input type="password" id="registerConfirmPasswordModal" name="confirmPassword" placeholder="请再次输入密码">
+                    <div class="error-text" id="registerConfirmPasswordErrorModal">两次输入的密码不一致</div>
+                </div>
+                <button type="submit" class="form-btn">立即注册</button>
+            </form>
+            <div class="form-footer">
+                已有账号？<a href="#" id="switchToLogin">立即登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人中心模态框 -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-container profile-modal">
+            <button class="modal-close" id="closeProfileModal">×</button>
+            <div class="profile-header">
+                <h2>个人中心</h2>
+                <p>管理您的账户信息</p>
+            </div>
+            <div class="profile-content">
+                <div class="profile-info-card">
+                    <div class="profile-avatar" id="profileAvatarModal">?</div>
+                    <div class="profile-details">
+                        <h3 id="profileNicknameModal">游客</h3>
+                        <p><span class="label">账号：</span><span id="profileAccountModal">未登录</span></p>
+                        <p><span class="label">注册时间：</span><span id="profileRegTimeModal">-</span></p>
+                    </div>
+                </div>
+
+                <div class="profile-form-section">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="nickname">修改昵称</button>
+                        <button class="tab-btn" data-tab="password">修改密码</button>
+                    </div>
+
+                    <div class="tab-content active" id="nicknameTabModal">
+                        <div class="success-message" id="nicknameSuccessModal">昵称修改成功！</div>
+                        <form id="nicknameFormModal">
+                            <div class="form-group">
+                                <label for="newNicknameModal">新昵称</label>
+                                <input type="text" id="newNicknameModal" name="nickname" placeholder="2-10个字符，支持中文">
+                                <div class="error-text" id="nicknameErrorModal">请输入2-10个字符</div>
+                            </div>
+                            <button type="submit" class="form-btn" style="width: auto; padding: 0 40px;">保存修改</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-content" id="passwordTabModal">
+                        <div class="success-message" id="passwordSuccessModal">密码修改成功！</div>
+                        <form id="passwordFormModal">
+                            <div class="form-group">
+                                <label for="oldPasswordModal">原密码 <span style="color: #ff4d00;">*</span></label>
+                                <input type="password" id="oldPasswordModal" name="oldPassword" placeholder="请输入原密码">
+                                <div class="error-text" id="oldPasswordErrorModal">原密码不能为空</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPasswordModal">新密码 <span style="color: #ff4d00;">*</span></label>
+                                <input type="password" id="newPasswordModal" name="newPassword" placeholder="6-20位字母、数字或特殊字符">
+                                <div class="error-text" id="newPasswordErrorModal">请输入6-20位密码</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPasswordModal">确认新密码 <span style="color: #ff4d00;">*</span></label>
+                                <input type="password" id="confirmNewPasswordModal" name="confirmNewPassword" placeholder="请再次输入新密码">
+                                <div class="error-text" id="confirmNewPasswordErrorModal">两次输入的密码不一致</div>
+                            </div>
+                            <button type="submit" class="form-btn" style="width: auto; padding: 0 40px;">修改密码</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 

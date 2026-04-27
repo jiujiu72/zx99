@@ -937,3 +937,401 @@ body {
         font-size: 14px;
     }
 }
+
+/* 模态框样式 - 核心层级修复 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+    backdrop-filter: blur(2px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1000000;
+    animation: modalSlideIn 0.3s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-container.profile-modal {
+    max-width: 500px;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f5f5f5;
+    color: #999;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 1000001;
+}
+
+.modal-close:hover {
+    background: #ff4d00;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* 阻止页面滚动 */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* 确保侧边广告层级低于模态框 */
+.side-ad {
+    z-index: 100;
+}
+
+/* 确保顶部横幅广告层级低于模态框 */
+.top-banner-ad {
+    z-index: 1;
+    position: relative;
+}
+
+/* 确保头部导航层级低于模态框 */
+.header {
+    z-index: 10;
+    position: relative;
+}
+
+/* 模态框内表单样式 */
+.modal-container .form-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.modal-container .form-header h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.modal-container .form-header p {
+    color: #999;
+    font-size: 14px;
+}
+
+.modal-container .form-group {
+    margin-bottom: 18px;
+}
+
+.modal-container .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.modal-container .form-group input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.modal-container .form-group input:focus {
+    border-color: #ff4d00;
+    box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.1);
+}
+
+.modal-container .form-group input.error {
+    border-color: #ff4d4f;
+}
+
+.modal-container .form-group input.valid {
+    border-color: #52c41a;
+}
+
+.modal-container .error-text {
+    display: none;
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 5px;
+    padding-left: 5px;
+}
+
+.modal-container .error-text.show {
+    display: block;
+}
+
+.modal-container .form-btn {
+    width: 100%;
+    height: 44px;
+    background: linear-gradient(90deg, #ff4d00, #ff6b00);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+}
+
+.modal-container .form-btn:hover {
+    background: linear-gradient(90deg, #ff6b00, #ff8c00);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 77, 0, 0.3);
+}
+
+.modal-container .form-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #999;
+}
+
+.modal-container .form-footer a {
+    color: #ff4d00;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.modal-container .form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* 个人中心模态框样式 */
+.modal-container.profile-modal .profile-header {
+    background: linear-gradient(90deg, #ff4d00, #ff6b00);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 8px 8px 0 0;
+    margin: -40px -40px 20px -40px;
+}
+
+.modal-container.profile-modal .profile-header h2 {
+    font-size: 20px;
+    margin-bottom: 3px;
+    color: white;
+}
+
+.modal-container.profile-modal .profile-header p {
+    opacity: 0.9;
+    font-size: 13px;
+    color: white;
+}
+
+.modal-container.profile-modal .profile-content {
+    padding: 0;
+}
+
+.modal-container.profile-modal .profile-info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-container.profile-modal .profile-avatar {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ff4d00, #ff6b00);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.modal-container.profile-modal .profile-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-container.profile-modal .profile-details h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.modal-container.profile-modal .profile-details p {
+    color: #666;
+    margin-bottom: 3px;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.modal-container.profile-modal .profile-details .label {
+    color: #999;
+    margin-right: 6px;
+}
+
+.modal-container.profile-modal .profile-form-section {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 15px;
+}
+
+.modal-container.profile-modal .tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.modal-container.profile-modal .tab-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    margin-bottom: -2px;
+    transition: all 0.3s;
+}
+
+.modal-container.profile-modal .tab-btn:hover {
+    color: #ff4d00;
+}
+
+.modal-container.profile-modal .tab-btn.active {
+    color: #ff4d00;
+    border-bottom-color: #ff4d00;
+    font-weight: bold;
+}
+
+.modal-container.profile-modal .tab-content {
+    display: none;
+}
+
+.modal-container.profile-modal .tab-content.active {
+    display: block;
+}
+
+.modal-container.profile-modal .success-message {
+    display: none;
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    color: #52c41a;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.modal-container.profile-modal .success-message.show {
+    display: block;
+}
+
+/* 响应式模态框 */
+@media (max-width: 600px) {
+    .modal-container {
+        width: 95%;
+        padding: 25px 20px;
+        margin: 10px;
+    }
+    
+    .modal-container.profile-modal .profile-header {
+        margin: -25px -20px 15px -20px;
+        padding: 15px 20px;
+    }
+    
+    .modal-container.profile-modal .profile-info-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    .modal-container.profile-modal .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    
+    .modal-container.profile-modal .tabs {
+        gap: 8px;
+    }
+    
+    .modal-container.profile-modal .tab-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* 确保模态框遮罩层覆盖所有内容 */
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 999999 !important;
+}
+
+/* 确保轮播图层级低于模态框 */
+.carousel-section {
+    position: relative;
+    z-index: 1;
+}
+
+.carousel-btn {
+    z-index: 10;
+}
+
+/* 确保所有页面元素层级正确 */
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+.footer {
+    position: relative;
+    z-index: 1;
+}

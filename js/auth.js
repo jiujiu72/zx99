@@ -230,15 +230,167 @@ const UI = {
     }
 };
 
+const Modal = {
+    open(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+    },
+    
+    close(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+            this.clearForm(modalId);
+        }
+    },
+    
+    closeAll() {
+        const modals = document.querySelectorAll('.modal-overlay');
+        modals.forEach(modal => {
+            modal.classList.remove('active');
+        });
+        document.body.classList.remove('modal-open');
+    },
+    
+    clearForm(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        
+        const inputs = modal.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.value = '';
+            input.classList.remove('error', 'valid');
+        });
+        
+        const errors = modal.querySelectorAll('.error-text');
+        errors.forEach(error => {
+            error.classList.remove('show');
+        });
+        
+        const successMsgs = modal.querySelectorAll('.success-message');
+        successMsgs.forEach(msg => {
+            msg.classList.remove('show');
+        });
+    },
+    
+    switchModal(fromModalId, toModalId) {
+        this.close(fromModalId);
+        setTimeout(() => {
+            this.open(toModalId);
+        }, 100);
+    },
+    
+    init() {
+        const openLoginModal = document.getElementById('openLoginModal');
+        const openRegisterModal = document.getElementById('openRegisterModal');
+        const openProfileModal = document.getElementById('openProfileModal');
+        
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const closeProfileModal = document.getElementById('closeProfileModal');
+        
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        
+        if (openLoginModal) {
+            openLoginModal.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.open('loginModal');
+            });
+        }
+        
+        if (openRegisterModal) {
+            openRegisterModal.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.open('registerModal');
+            });
+        }
+        
+        if (openProfileModal) {
+            openProfileModal.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.updateProfileModal();
+                this.open('profileModal');
+            });
+        }
+        
+        if (closeLoginModal) {
+            closeLoginModal.addEventListener('click', () => {
+                this.close('loginModal');
+            });
+        }
+        
+        if (closeRegisterModal) {
+            closeRegisterModal.addEventListener('click', () => {
+                this.close('registerModal');
+            });
+        }
+        
+        if (closeProfileModal) {
+            closeProfileModal.addEventListener('click', () => {
+                this.close('profileModal');
+            });
+        }
+        
+        if (switchToRegister) {
+            switchToRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.switchModal('loginModal', 'registerModal');
+            });
+        }
+        
+        if (switchToLogin) {
+            switchToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.switchModal('registerModal', 'loginModal');
+            });
+        }
+        
+        const modals = document.querySelectorAll('.modal-overlay');
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    this.close(modal.id);
+                }
+            });
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                this.closeAll();
+            }
+        });
+    },
+    
+    updateProfileModal() {
+        const user = Auth.getCurrentUser();
+        if (!user) return;
+        
+        const profileNickname = document.getElementById('profileNicknameModal');
+        const profileAccount = document.getElementById('profileAccountModal');
+        const profileRegTime = document.getElementById('profileRegTimeModal');
+        const profileAvatar = document.getElementById('profileAvatarModal');
+        
+        if (profileNickname) profileNickname.textContent = user.nickname;
+        if (profileAccount) profileAccount.textContent = user.account;
+        if (profileRegTime) profileRegTime.textContent = user.regTime;
+        if (profileAvatar) profileAvatar.textContent = user.nickname.charAt(0).toUpperCase();
+    }
+};
+
 const FormHandlers = {
     initLoginForm() {
-        const form = document.getElementById('loginForm');
+        const form = document.getElementById('loginFormModal');
         if (!form) return;
         
-        const accountInput = document.getElementById('loginAccount');
-        const passwordInput = document.getElementById('loginPassword');
-        const accountError = document.getElementById('loginAccountError');
-        const passwordError = document.getElementById('loginPasswordError');
+        const accountInput = document.getElementById('loginAccountModal');
+        const passwordInput = document.getElementById('loginPasswordModal');
+        const accountError = document.getElementById('loginAccountErrorModal');
+        const passwordError = document.getElementById('loginPasswordErrorModal');
         
         if (accountInput) {
             accountInput.addEventListener('blur', () => {
@@ -299,8 +451,9 @@ const FormHandlers = {
             const result = Auth.login(accountInput.value.trim(), passwordInput.value);
             
             if (result.success) {
+                Modal.close('loginModal');
+                UI.updateLoginState();
                 alert('登录成功！');
-                window.location.href = 'index.html';
             } else {
                 alert(result.message);
             }
@@ -308,18 +461,18 @@ const FormHandlers = {
     },
     
     initRegisterForm() {
-        const form = document.getElementById('registerForm');
+        const form = document.getElementById('registerFormModal');
         if (!form) return;
         
-        const accountInput = document.getElementById('registerAccount');
-        const nicknameInput = document.getElementById('registerNickname');
-        const passwordInput = document.getElementById('registerPassword');
-        const confirmPasswordInput = document.getElementById('registerConfirmPassword');
+        const accountInput = document.getElementById('registerAccountModal');
+        const nicknameInput = document.getElementById('registerNicknameModal');
+        const passwordInput = document.getElementById('registerPasswordModal');
+        const confirmPasswordInput = document.getElementById('registerConfirmPasswordModal');
         
-        const accountError = document.getElementById('registerAccountError');
-        const nicknameError = document.getElementById('registerNicknameError');
-        const passwordError = document.getElementById('registerPasswordError');
-        const confirmPasswordError = document.getElementById('registerConfirmPasswordError');
+        const accountError = document.getElementById('registerAccountErrorModal');
+        const nicknameError = document.getElementById('registerNicknameErrorModal');
+        const passwordError = document.getElementById('registerPasswordErrorModal');
+        const confirmPasswordError = document.getElementById('registerConfirmPasswordErrorModal');
         
         if (accountInput) {
             accountInput.addEventListener('blur', () => {
@@ -439,8 +592,8 @@ const FormHandlers = {
             );
             
             if (result.success) {
+                Modal.switchModal('registerModal', 'loginModal');
                 alert('注册成功！请登录');
-                window.location.href = 'login.html';
             } else {
                 alert(result.message);
             }
@@ -467,8 +620,8 @@ const FormHandlers = {
     },
     
     initTabs() {
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
+        const tabBtns = document.querySelectorAll('.modal-overlay .tab-btn');
+        const tabContents = document.querySelectorAll('.modal-overlay .tab-content');
         
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -478,18 +631,18 @@ const FormHandlers = {
                 tabContents.forEach(c => c.classList.remove('active'));
                 
                 btn.classList.add('active');
-                document.getElementById(tabName + 'Tab').classList.add('active');
+                document.getElementById(tabName + 'TabModal').classList.add('active');
             });
         });
     },
     
     initNicknameForm() {
-        const form = document.getElementById('nicknameForm');
+        const form = document.getElementById('nicknameFormModal');
         if (!form) return;
         
-        const nicknameInput = document.getElementById('newNickname');
-        const nicknameError = document.getElementById('nicknameError');
-        const successMsg = document.getElementById('nicknameSuccess');
+        const nicknameInput = document.getElementById('newNicknameModal');
+        const nicknameError = document.getElementById('nicknameErrorModal');
+        const successMsg = document.getElementById('nicknameSuccessModal');
         
         if (nicknameInput) {
             nicknameInput.addEventListener('blur', () => {
@@ -527,9 +680,9 @@ const FormHandlers = {
             if (updateResult.success) {
                 if (successMsg) successMsg.classList.add('show');
                 
-                const profileNickname = document.getElementById('profileNickname');
+                const profileNickname = document.getElementById('profileNicknameModal');
                 const userNameDisplay = document.getElementById('userNameDisplay');
-                const profileAvatar = document.getElementById('profileAvatar');
+                const profileAvatar = document.getElementById('profileAvatarModal');
                 
                 if (profileNickname) profileNickname.textContent = updateResult.user.nickname;
                 if (userNameDisplay) userNameDisplay.textContent = updateResult.user.nickname;
@@ -547,17 +700,17 @@ const FormHandlers = {
     },
     
     initPasswordForm() {
-        const form = document.getElementById('passwordForm');
+        const form = document.getElementById('passwordFormModal');
         if (!form) return;
         
-        const oldPasswordInput = document.getElementById('oldPassword');
-        const newPasswordInput = document.getElementById('newPassword');
-        const confirmNewPasswordInput = document.getElementById('confirmNewPassword');
+        const oldPasswordInput = document.getElementById('oldPasswordModal');
+        const newPasswordInput = document.getElementById('newPasswordModal');
+        const confirmNewPasswordInput = document.getElementById('confirmNewPasswordModal');
         
-        const oldPasswordError = document.getElementById('oldPasswordError');
-        const newPasswordError = document.getElementById('newPasswordError');
-        const confirmNewPasswordError = document.getElementById('confirmNewPasswordError');
-        const successMsg = document.getElementById('passwordSuccess');
+        const oldPasswordError = document.getElementById('oldPasswordErrorModal');
+        const newPasswordError = document.getElementById('newPasswordErrorModal');
+        const confirmNewPasswordError = document.getElementById('confirmNewPasswordErrorModal');
+        const successMsg = document.getElementById('passwordSuccessModal');
         
         if (oldPasswordInput) {
             oldPasswordInput.addEventListener('blur', () => {
@@ -670,7 +823,7 @@ const FormHandlers = {
             logoutBtn.addEventListener('click', () => {
                 if (confirm('确定要退出登录吗？')) {
                     Auth.logout();
-                    window.location.reload();
+                    UI.updateLoginState();
                 }
             });
         }
@@ -703,9 +856,14 @@ const FormHandlers = {
 document.addEventListener('DOMContentLoaded', () => {
     UI.checkProfileAccess();
     UI.updateLoginState();
+    
+    Modal.init();
     FormHandlers.initLoginForm();
     FormHandlers.initRegisterForm();
     FormHandlers.initProfilePage();
+    FormHandlers.initTabs();
+    FormHandlers.initNicknameForm();
+    FormHandlers.initPasswordForm();
     FormHandlers.initLogout();
     FormHandlers.initSearch();
 });
